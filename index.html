@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Finanzas — Barbero Estudiante</title>
+  <style>
+    :root {
+      --bg: #0f172a; --card: #1e293b; --card-2: #162032;
+      --text: #f8fafc; --muted: #94a3b8; --accent: #22c55e;
+      --danger: #ef4444; --border: #334155;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); padding: 16px; }
+    .wrap { max-width: 1060px; margin: 0 auto; }
+    header { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+    h1 { margin: 0; font-size: 1.35rem; }
+    .sub { color: var(--muted); font-size: 0.88rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    button, label.btn { background: var(--card); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px; font-size: 0.88rem; cursor: pointer; }
+    button.primary { background: var(--accent); color: #052e16; border: none; font-weight: 700; }
+    button.danger { border-color: #7f1d1d; color: #fca5a5; }
+    .grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); margin-bottom: 16px; }
+    .kpi { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+    .kpi .label { color: var(--muted); font-size: 0.8rem; }
+    .kpi .val { font-size: 1.3rem; font-weight: 700; margin-top: 4px; }
+    .panel { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin-bottom: 16px; }
+    .form-grid { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); }
+    input, select { width: 100%; background: var(--card-2); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; font-size: 0.9rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th, td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { color: var(--muted); font-weight: 600; }
+    .right { text-align: right; }
+    .pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.76rem; background: #0f172a; border: 1px solid var(--border); }
+    .table-wrap { overflow-x: auto; }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+    .tab.active { background: var(--accent); color: #052e16; border-color: var(--accent); font-weight: 700; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>Finanzas Personales — Barbero Estudiante</h1>
+        <div class="sub">Corte base: 25/12/2026 · JSON embebido · Regla 70/30 · Guardado local</div>
+      </div>
+      <div class="actions">
+        <button id="btnExportJson">Exportar JSON</button>
+        <label class="btn" for="inputImportJson">Importar JSON</label>
+        <input id="inputImportJson" type="file" accept="application/json" hidden />
+        <button id="btnExportCsv">Exportar CSV</button>
+        <button class="danger" id="btnReset">Restaurar JSON base</button>
+      </div>
+    </header>
+    <section class="grid">
+      <div class="kpi"><div class="label">Dinero Total</div><div class="val" id="kpiTotal">$0.00</div></div>
+      <div class="kpi"><div class="label">Ahorro Protegido (70%)</div><div class="val" id="kpiAhorro">$0.00</div></div>
+      <div class="kpi"><div class="label">Flujo 30% Disponible</div><div class="val" id="kpiFlujo">$0.00</div></div>
+      <div class="kpi"><div class="label">Gastos Acumulados</div><div class="val" id="kpiGastos">$0.00</div></div>
+      <div class="kpi"><div class="label">Deudas Netas</div><div class="val" id="kpiDeudas">$0.00</div></div>
+    </section>
+    <div class="tabs">
+      <button class="tab active" data-tab="mov">Movimientos</button>
+      <button class="tab" data-tab="flujo">Flujo 30%</button>
+      <button class="tab" data-tab="deudas">Cuotas y Deudas</button>
+    </div>
+    <section class="panel" id="secMov">
+      <h2 style="margin:0 0 10px;font-size:1rem;">Nuevo movimiento</h2>
+      <form id="formMov" class="form-grid">
+        <input type="date" id="fecha" required />
+        <select id="tipo"><option value="Gasto">Gasto</option><option value="Ingreso">Ingreso</option></select>
+        <select id="origen"><option value="Ingresos Semanales">Ingresos Semanales</option><option value="Flujo 30%">Flujo 30%</option></select>
+        <input type="text" id="categoria" placeholder="Categoría (Barbería, Escuela...)" required />
+        <input type="text" id="descripcion" placeholder="Descripción" required />
+        <input type="number" id="monto" step="0.01" min="0.01" placeholder="Monto" required />
+        <button class="primary" type="submit">Agregar</button>
+      </form>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin:14px 0 10px;">
+        <h2 style="margin:0;font-size:1rem;">Historial de movimientos</h2>
+        <select id="filtroOrigen" style="max-width:220px;"><option value="ALL">Todos los orígenes</option><option value="Ingresos Semanales">Ingresos Semanales</option><option value="Flujo 30%">Flujo 30%</option></select>
+      </div>
+      <div class="table-wrap"><table><thead><tr><th>Fecha</th><th>Tipo</th><th>Origen</th><th>Categoría</th><th>Descripción</th><th class="right">Monto</th><th></th></tr></thead><tbody id="tbodyMov"></tbody></table></div>
+    </section>
+    <section class="panel" id="secFlujo" style="display:none;"><h2 style="margin:0 0 10px;font-size:1rem;">Control de Flujo 30%</h2><div class="table-wrap"><table><thead><tr><th>Fecha</th><th>Semana</th><th>Categoría</th><th>Descripción</th><th class="right">Monto</th><th class="right">Saldo Restante</th></tr></thead><tbody id="tbodyFlujo"></tbody></table></div></section>
+    <section class="panel" id="secDeudas" style="display:none;"><h2 style="margin:0 0 10px;font-size:1rem;">Cuotas y Deudas</h2><div class="table-wrap"><table><thead><tr><th>Fecha</th><th>Tipo</th><th>Acreedor / Deudor</th><th>Concepto</th><th class="right">Monto Total</th><th class="right">Saldo Pendiente</th><th>Estado</th></tr></thead><tbody id="tbodyDeudas"></tbody></table></div></section>
+  </div>
+  <script id="finanzas-data" type="application/json">
+{
+  "meta": {
+    "app": "Finanzas Personales - Barbero Estudiante",
+    "corte": "2026-12-25",
+    "moneda": "MXN",
+    "regla": {
+      "ahorro": 0.7,
+      "flujo": 0.3
+    },
+    "fondoEmergenciaBase": 3000.0
+  },
+  "resumen": {
+    "dineroTotal": 7778.9,
+    "ahorroProtegido": 7018.9,
+    "flujoGenerado": 2342.1,
+    "flujoGastado": 1582.1,
+    "flujoDisponible": 760.0,
+    "gastosAcumulados": 11342.0,
+    "deudasPorCobrar": 0.0,
+    "deudasPorPagar": 0.0,
+    "deudasNetas": 0.0
+  },
+  "movimientos": [
+    {
+      "id": 1,
+      "fecha": "2026-10-26",
+      "mes": "Octubre",
+      "semana": 1,
+      "tipo": "Gasto",
+      "origen": "Ingresos Semanales",
+      "categoria": "Otros",
+      "descripcion": "IA",
+      "monto": 500.0
+    },
+    {
+      "id": 2,
+      "fecha": "2026-10-27",
+      "mes": "Octubre",
+      "semana": 1,
+      "tipo": "Gasto",
+      "origen": "Ingresos Semanales",
+      "categoria": "Escuela",
+      "descripcion": "Planilla",
+      "monto": 150.0
+    },
+    {
+      "id": 3,
+      "fecha": "2026-10-28",
+      "mes": "Octubre",
+      "semana": 1,
+      "tipo": "Gasto",
+      "origen": "Ingresos Semanales",
+      "categoria": "Otros",
+      "descripcion": "Gastos variables",
+      "monto": 50.0
+    },
+    {
+      "id": 4,
+      "fecha": "2026-10-29",
+      "mes": "Octubre",
+      "semana": 1,
+      "tipo": "Gasto",
+      "origen": "Ingresos Semanales",
+      "categoria": "Salidas",
+      "descripcion": "Cover",
+      "monto": 500.0
+    },
+    {
+      "id": 5,
+      "fecha": "2026-10-30",
+      "mes": "Octubre",
+      "semana": 1,
+      "tipo": "Gasto",
+      "origen": "Ingresos Semanales",
+      "categoria": "Barbería",
+      "descripcion": "Corte Fallido",
+      "monto": 100.0
+    },
+    {
+      "id": 6,
+      "fecha": "2026-10-31",
+      "mes": "Octubre",
+      "semana": 1,
+      "tipo": "Gasto",
+      "origen": "Ingresos Semanales",
+      "categoria": "Salidas",
+      "descripcion": "Fiesta",
+      "monto": 500.0
+    },
+    {
+      "id": 7,
+      "fecha": "2026-11-02",
+      "mes": "Noviembre",
+      "semana": 2,
+      "tipo": "Gasto",
+      "origen": "Ingresos Semanales",
+      "categoria": "Escuela",
+      "descripcion": "Comida",
+      "monto": 100.0
+    },
+    {
+      "id": 8,
+      "fecha": "2026-11-04",
+      "mes": "Noviembre",
+      "semana": 2,
+      "tipo": "Gasto",
+      "origen": "Ingresos Semanales",
+      "categoria": "Otros",
+      "descripcion": "Efectivo",
+      "monto": 400.0
+    },
+    {
+      "id": 9,
+      "fecha": "2026-11-07",
+      "mes": "Noviembre",
+      "semana": 2,
+      "tipo": "Gasto",
+      "origen": "Ingresos Semanales",
+      "categoria": "Transporte",
+      "descripcion": "Viáticos",
+      "monto": 500.0
+    },
+    {
+      "id": 10,
+      "fecha": "2026-11-08",
+      "mes": "Noviembre",
+      "semana": 3,
+      "tipo": "Gasto",
+      "origen": "Flujo 30%",
+      "categoria": "Otros",
+      "descripcion": "Organizadores",
+      "monto": 308.0
+    },
+    {
+      "id": 11,
+      "fecha": "2026-11-08",
+      "mes": "Noviembre",
+      "semana": 3,
+      "tipo": "Gasto",
+      "origen": "Ingresos Semanales",
+      "categoria": "Barbería",
+      "descripcion": "Secadora",
+      "monto": 288.0
+    },
+    {
+      "id": 12,
+      "fecha": "2026-11-12",
+      "mes": "Noviembre",
+      "semana": 3,
+      "tipo": "Gasto",
+      "origen": "Ingresos Semanales",
+      "categoria": "Escuela",
+      "descripcion": "Planilla",
+      "monto": 150.0
+    },
+    {
+      "id": 13,
+      "fecha": "2026-11-14",
+      "mes": "Noviembre",
+      "semana": 3,
+      "tipo": "Gasto",
+      "origen": "Ingresos Semanales",
+      "categoria": "Salidas",
+      "descripcion": "Gastos varios",
+      "monto": 400.0
+    },
+    {
+      "id": 14,
+      "fecha": "2026-11-14",
+      "mes": "Noviembre",
+      "semana": 3,
+      "tipo": "Gasto",
+      "origen": "Ingresos Semanales",
+      "categoria": "Salidas",
+      "descripcion": "Pádel festival",
+      "monto": 200.0
+    },
+    {
+      "id": 15,
+      "fecha": "2026-11-16",
+      "mes": "Noviembre",
+      "semana": 4,
+      "tipo": "Gasto",
+      "origen": "Ingresos Semanales",
+      "categoria": "Barbería",
+      "descripcion": "Insumos",
+      "monto": 200.0
+    },
+    {
+      "id": 16,
+      "fecha": "2026-11-19",
+      "mes": "Noviembre",
+      "semana": 4,
+      "tipo": "Gasto",
+      "origen": "Ingresos Semanales",
+      "categoria": "Barbería",
+      "descripcion": "Mochila",
+      "monto": 300.0
+    },
+    {
+      "id": 17,
+      "fecha": "2026-11-20",
+      "mes": "Noviembre",
+      "semana": 4,
+      "tipo": "Gasto",
+      "origen": "Ingresos Semanales",
+      "categoria": "Escuela",
+      "descripcion": "Planilla y Evento",
+      "monto": 56.0
+    },
+    {
+      "id": 18,
+      "fecha": "2026-11-21",
+      "mes": "Noviembre",
+      "semana": 4,
+      "tipo": "Gasto",
+      "origen": "Ingresos Semanales",
+      "categoria": "Otros",
+      "descripcion": "Deuda nana",
+      "monto": 700.0
+    },
+    {
+      "id": 19,
+      "fecha": "2026-11-22",
+      "mes": "Noviembre",
+      "semana": 5,
+      "tipo": "Gasto",
+      "origen": "Ingresos Semanales",
+      "categoria": "Salidas",
+      "descripcion": "Reunión Núñez",
+      "monto": 200.0
+    },
+    {
+      "id": 20,
+      "fecha": "2026-11-23",
+      "mes": "Noviembre",
+      "semana": 5,
+      "tipo": "Gasto",
+      "origen": "Ingresos Semanales",
+      "categoria": "Barbería",
+      "descripcion": "Trimmer Saber",
+      "monto": 1170.0
+    },
+    {
+      "id": 21,
+      "fecha": "2026-11-26",
+      "mes": "Noviembre",
+      "semana": 5,
+      "tipo": "Gasto",
+      "origen": "Ingresos Semanales",
+      "categoria": "Transporte",
+      "descripcion": "Ida a teatro",
+      "monto": 50.0
+    },
+    {
+      "id": 22,
+      "fecha": "2026-11-28",
+      "mes": "Noviembre",
+      "semana": 5,
+      "tipo": "Gasto",
+      "origen": "Ingresos Semanales",
+      "categoria": "Salidas",
+      "descripcion": "Cover",
+      "monto": 300.0
+    },
+    {
+      "id": 23,
+      "fecha": "2026-12-04",
+      "mes": "Diciembre",
+      "semana": 6,
+      "tipo": "Gasto",
+      "origen": "Ingresos Semanales",
+      "categoria": "Escuela",
+      "descripcion": "Boletos",
+      "monto": 200.0
+    },
+    {
+      "id": 24,
+      "fecha": "2026-12-04",
+      "mes": "Diciembre",
+      "semana": 6,
+      "tipo": "Gasto",
+      "origen": "Ingresos Semanales",
+      "categoria": "Transporte",
+      "descripcion": "Uber",
+      "monto": 120.0
+    },
+    {
+      "id": 25,
+      "fecha": "2026-12-10",
+      "mes": "Diciembre",
+      "semana": 7,
+      "tipo": "Gasto",
+      "origen": "Ingresos Semanales",
+      "categoria": "Salidas",
+      "descripcion": "Cine",
+      "monto": 400.0
+    },
+    {
+      "id": 26,
+      "fecha": "2026-12-16",
+      "mes": "Diciembre",
+      "semana": 8,
+      "tipo": "Gasto",
+      "origen": "Ingresos Semanales",
+      "categoria": "Salidas",
+      "descripcion": "Cover",
+      "monto": 150.0
+    },
+    {
+      "id": 27,
+      "fecha": "2026-12-16",
+      "mes": "Diciembre",
+      "semana": 8,
+      "tipo": "Gasto",
+      "origen": "Ingresos Semanales",
+      "categoria": "Otros",
+      "descripcion": "Comida",
+      "monto": 150.0
+    },
+    {
+      "id": 28,
+      "fecha": "2026-12-16",
+      "mes": "Diciembre",
+      "semana": 8,
+      "tipo": "Gasto",
+      "origen": "Ingresos Semanales",
+      "categoria": "Salidas",
+      "descripcion": "Figueroa fiesta",
+      "monto": 200.0
+    },
+    {
+      "id": 29,
+      "fecha": "2026-12-18",
+      "mes": "Diciembre",
+      "semana": 8,
+      "tipo": "Gasto",
+      "origen": "Ingresos Semanales",
+      "categoria": "Salidas",
+      "descripcion": "Cover alcohol",
+      "monto": 600.0
+    },
+    {
+      "id": 30,
+      "fecha": "2026-12-23",
+      "mes": "Diciembre",
+      "semana": 9,
+      "tipo": "Gasto",
+      "origen": "Ingresos Semanales",
+      "categoria": "Inversiones",
+      "descripcion": "Secadoras, Freddy y Comida",
+      "monto": 800.0
+    },
+    {
+      "id": 31,
+      "fecha": "2026-12-24",
+      "mes": "Diciembre",
+      "semana": 9,
+      "tipo": "Gasto",
+      "origen": "Ingresos Semanales",
+      "categoria": "Otros",
+      "descripcion": "Regalos de Navidad",
+      "monto": 1000.0
+    },
+    {
+      "id": 32,
+      "fecha": "2026-12-25",
+      "mes": "Diciembre",
+      "semana": 9,
+      "tipo": "Gasto",
+      "origen": "Ingresos Semanales",
+      "categoria": "Hogar",
+      "descripcion": "Proteínas",
+      "monto": 600.0
+    }
+  ],
+  "flujo30": [
+    {
+      "id": 101,
+      "fecha": "2026-11-08",
+      "semana": 3,
+      "categoria": "Otros",
+      "descripcion": "Organizadores",
+      "monto": 308.0,
+      "saldoRestante": 2034.1
+    },
+    {
+      "id": 102,
+      "fecha": "2026-11-08",
+      "semana": 3,
+      "categoria": "Otros",
+      "descripcion": "Comisión Oxxo Pay",
+      "monto": 34.0,
+      "saldoRestante": 2000.1
+    },
+    {
+      "id": 103,
+      "fecha": "2026-11-11",
+      "semana": 3,
+      "categoria": "Comida",
+      "descripcion": "Comida",
+      "monto": 120.0,
+      "saldoRestante": 1880.1
+    },
+    {
+      "id": 104,
+      "fecha": "2026-11-21",
+      "semana": 4,
+      "categoria": "Comida",
+      "descripcion": "Comida",
+      "monto": 80.1,
+      "saldoRestante": 1800.0
+    },
+    {
+      "id": 105,
+      "fecha": "2026-12-15",
+      "semana": 8,
+      "categoria": "Comida",
+      "descripcion": "Comida barber",
+      "monto": 540.0,
+      "saldoRestante": 1260.0
+    },
+    {
+      "id": 106,
+      "fecha": "2026-12-18",
+      "semana": 8,
+      "categoria": "Comida",
+      "descripcion": "Comida semana y desechables",
+      "monto": 500.0,
+      "saldoRestante": 760.0
+    }
+  ],
+  "deudas": [
+    {
+      "id": 1,
+      "fecha": "2026-11-16",
+      "tipo": "Por Pagar (Yo debo)",
+      "acreedorDeudor": "Abuela",
+      "concepto": "Dinero prestado",
+      "montoTotal": 700.0,
+      "cuotasTotales": 1,
+      "cuotasPagadas": 1,
+      "montoAbonado": 700.0,
+      "saldoPendiente": 0.0,
+      "proximoVencimiento": "2026-11-21",
+      "estado": "Liquidado"
+    }
+  ]
+}
+  </script>
+  <script>
+    const STORAGE_KEY = "finanzas_barbero_json_v1";
+    const EMBEDDED_DATA = JSON.parse(document.getElementById("finanzas-data").textContent);
+    const cloneEmbedded = () => JSON.parse(JSON.stringify(EMBEDDED_DATA));
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return cloneEmbedded();
+        return { ...cloneEmbedded(), ...JSON.parse(raw) };
+      } catch { return cloneEmbedded(); }
+    }
+    let state = loadState();
+    const fmt = (n) => new Intl.NumberFormat("es-MX", { style: "currency", currency: "MXN" }).format(Number(n || 0));
+    function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); render(); }
+    function render() {
+      const resumen = state.resumen || {};
+      const movs = Array.isArray(state.movimientos) ? state.movimientos : [];
+      const flujoRows = Array.isArray(state.flujo30) ? state.flujo30 : [];
+      const deudasRows = Array.isArray(state.deudas) ? state.deudas : [];
+      const gastosFlujoMov = movs.filter(m => m.tipo === "Gasto" && m.origen === "Flujo 30%").reduce((a, b) => a + Number(b.monto || 0), 0);
+      const gastosSemMov = movs.filter(m => m.tipo === "Gasto" && m.origen === "Ingresos Semanales").reduce((a, b) => a + Number(b.monto || 0), 0);
+      const ingresosExtras = movs.filter(m => m.tipo === "Ingreso").reduce((a, b) => a + Number(b.monto || 0), 0);
+      const baseMovFlujo = EMBEDDED_DATA.movimientos.filter(m => m.tipo === "Gasto" && m.origen === "Flujo 30%").reduce((a, b) => a + Number(b.monto || 0), 0);
+      const baseMovSem = EMBEDDED_DATA.movimientos.filter(m => m.tipo === "Gasto" && m.origen === "Ingresos Semanales").reduce((a, b) => a + Number(b.monto || 0), 0);
+      const deltaFlujo = gastosFlujoMov - baseMovFlujo;
+      const deltaSem = gastosSemMov - baseMovSem;
+      const ahorroActual = Number(resumen.ahorroProtegido ?? 7018.90) + ingresosExtras * 0.7 - deltaSem;
+      const flujoDisp = Number(resumen.flujoDisponible ?? 760.00) + ingresosExtras * 0.3 - deltaFlujo;
+      const gastosTot = Number(resumen.gastosAcumulados ?? 11342.00) + deltaSem + deltaFlujo;
+      document.getElementById("kpiTotal").textContent = fmt(ahorroActual + flujoDisp);
+      document.getElementById("kpiAhorro").textContent = fmt(ahorroActual);
+      document.getElementById("kpiFlujo").textContent = fmt(flujoDisp);
+      document.getElementById("kpiGastos").textContent = fmt(gastosTot);
+      document.getElementById("kpiDeudas").textContent = fmt(resumen.deudasNetas ?? 0);
+      const filtro = document.getElementById("filtroOrigen").value;
+      const rows = movs.filter(m => filtro === "ALL" || m.origen === filtro).slice().sort((a, b) => String(b.fecha).localeCompare(String(a.fecha)) || Number(b.id) - Number(a.id));
+      document.getElementById("tbodyMov").innerHTML = rows.map(m => `<tr><td>${m.fecha}</td><td>${m.tipo}</td><td><span class="pill">${m.origen}</span></td><td>${m.categoria}</td><td>${m.descripcion}</td><td class="right">${fmt(m.monto)}</td><td class="right"><button onclick="delMov(${m.id})">✕</button></td></tr>`).join("");
+      document.getElementById("tbodyFlujo").innerHTML = flujoRows.map(f => `<tr><td>${f.fecha}</td><td>${f.semana}</td><td>${f.categoria}</td><td>${f.descripcion}</td><td class="right">${fmt(f.monto)}</td><td class="right">${fmt(f.saldoRestante)}</td></tr>`).join("");
+      document.getElementById("tbodyDeudas").innerHTML = deudasRows.map(d => `<tr><td>${d.fecha}</td><td>${d.tipo}</td><td>${d.acreedorDeudor}</td><td>${d.concepto}</td><td class="right">${fmt(d.montoTotal)}</td><td class="right">${fmt(d.saldoPendiente)}</td><td><span class="pill">${d.estado}</span></td></tr>`).join("");
+    }
+    window.delMov = (id) => { state.movimientos = state.movimientos.filter(m => m.id !== id); saveState(); };
+    document.querySelectorAll(".tab").forEach(btn => btn.addEventListener("click", () => {
+      document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      const t = btn.dataset.tab;
+      document.getElementById("secMov").style.display = t === "mov" ? "" : "none";
+      document.getElementById("secFlujo").style.display = t === "flujo" ? "" : "none";
+      document.getElementById("secDeudas").style.display = t === "deudas" ? "" : "none";
+    }));
+    document.getElementById("formMov").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const monto = parseFloat(document.getElementById("monto").value);
+      if (Number.isNaN(monto) || monto <= 0) return;
+      const fecha = document.getElementById("fecha").value;
+      const mes = new Date(fecha + "T00:00:00").toLocaleDateString("es-MX", { month: "long" });
+      state.movimientos.push({ id: Date.now(), fecha, mes: mes.charAt(0).toUpperCase() + mes.slice(1), semana: 9, tipo: document.getElementById("tipo").value, origen: document.getElementById("origen").value, categoria: document.getElementById("categoria").value.trim(), descripcion: document.getElementById("descripcion").value.trim(), monto });
+      e.target.reset();
+      document.getElementById("fecha").value = new Date().toISOString().slice(0, 10);
+      saveState();
+    });
+    document.getElementById("filtroOrigen").addEventListener("change", render);
+    document.getElementById("btnExportJson").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a"); a.href = url; a.download = `finanzas-${new Date().toISOString().slice(0, 10)}.json`; a.click(); URL.revokeObjectURL(url);
+    });
+    document.getElementById("inputImportJson").addEventListener("change", async (e) => {
+      const file = e.target.files?.[0]; if (!file) return;
+      try { const data = JSON.parse(await file.text()); if (!Array.isArray(data.movimientos)) throw new Error(); state = { ...cloneEmbedded(), ...data }; saveState(); } catch { alert("No se pudo importar el JSON."); }
+      e.target.value = "";
+    });
+    document.getElementById("btnExportCsv").addEventListener("click", () => {
+      const header = ["id", "fecha", "mes", "semana", "tipo", "origen", "categoria", "descripcion", "monto"];
+      const lines = [header.join(",")].concat(state.movimientos.map(m => header.map(k => JSON.stringify(m[k] ?? "")).join(",")));
+      const blob = new Blob([lines.join("
+")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a"); a.href = url; a.download = `finanzas-${new Date().toISOString().slice(0, 10)}.csv`; a.click(); URL.revokeObjectURL(url);
+    });
+    document.getElementById("btnReset").addEventListener("click", () => { if (confirm("¿Restaurar el JSON embebido base al 25/12/2026?")) { state = cloneEmbedded(); saveState(); } });
+    document.getElementById("fecha").value = new Date().toISOString().slice(0, 10);
+    render();
+  </script>
+</body>
+</html>
