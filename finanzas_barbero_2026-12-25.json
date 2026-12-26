@@ -1,0 +1,449 @@
+{
+  "meta": {
+    "app": "Finanzas Personales - Barbero Estudiante",
+    "corte": "2026-12-25",
+    "moneda": "MXN",
+    "regla": {
+      "ahorro": 0.7,
+      "flujo": 0.3
+    },
+    "fondoEmergenciaBase": 3000.0
+  },
+  "resumen": {
+    "dineroTotal": 7778.9,
+    "ahorroProtegido": 7018.9,
+    "flujoGenerado": 2342.1,
+    "flujoGastado": 1582.1,
+    "flujoDisponible": 760.0,
+    "gastosAcumulados": 11342.0,
+    "deudasPorCobrar": 0.0,
+    "deudasPorPagar": 0.0,
+    "deudasNetas": 0.0
+  },
+  "movimientos": [
+    {
+      "id": 1,
+      "fecha": "2026-10-26",
+      "mes": "Octubre",
+      "semana": 1,
+      "tipo": "Gasto",
+      "origen": "Ingresos Semanales",
+      "categoria": "Otros",
+      "descripcion": "IA",
+      "monto": 500.0
+    },
+    {
+      "id": 2,
+      "fecha": "2026-10-27",
+      "mes": "Octubre",
+      "semana": 1,
+      "tipo": "Gasto",
+      "origen": "Ingresos Semanales",
+      "categoria": "Escuela",
+      "descripcion": "Planilla",
+      "monto": 150.0
+    },
+    {
+      "id": 3,
+      "fecha": "2026-10-28",
+      "mes": "Octubre",
+      "semana": 1,
+      "tipo": "Gasto",
+      "origen": "Ingresos Semanales",
+      "categoria": "Otros",
+      "descripcion": "Gastos variables",
+      "monto": 50.0
+    },
+    {
+      "id": 4,
+      "fecha": "2026-10-29",
+      "mes": "Octubre",
+      "semana": 1,
+      "tipo": "Gasto",
+      "origen": "Ingresos Semanales",
+      "categoria": "Salidas",
+      "descripcion": "Cover",
+      "monto": 500.0
+    },
+    {
+      "id": 5,
+      "fecha": "2026-10-30",
+      "mes": "Octubre",
+      "semana": 1,
+      "tipo": "Gasto",
+      "origen": "Ingresos Semanales",
+      "categoria": "Barbería",
+      "descripcion": "Corte Fallido",
+      "monto": 100.0
+    },
+    {
+      "id": 6,
+      "fecha": "2026-10-31",
+      "mes": "Octubre",
+      "semana": 1,
+      "tipo": "Gasto",
+      "origen": "Ingresos Semanales",
+      "categoria": "Salidas",
+      "descripcion": "Fiesta",
+      "monto": 500.0
+    },
+    {
+      "id": 7,
+      "fecha": "2026-11-02",
+      "mes": "Noviembre",
+      "semana": 2,
+      "tipo": "Gasto",
+      "origen": "Ingresos Semanales",
+      "categoria": "Escuela",
+      "descripcion": "Comida",
+      "monto": 100.0
+    },
+    {
+      "id": 8,
+      "fecha": "2026-11-04",
+      "mes": "Noviembre",
+      "semana": 2,
+      "tipo": "Gasto",
+      "origen": "Ingresos Semanales",
+      "categoria": "Otros",
+      "descripcion": "Efectivo",
+      "monto": 400.0
+    },
+    {
+      "id": 9,
+      "fecha": "2026-11-07",
+      "mes": "Noviembre",
+      "semana": 2,
+      "tipo": "Gasto",
+      "origen": "Ingresos Semanales",
+      "categoria": "Transporte",
+      "descripcion": "Viáticos",
+      "monto": 500.0
+    },
+    {
+      "id": 10,
+      "fecha": "2026-11-08",
+      "mes": "Noviembre",
+      "semana": 3,
+      "tipo": "Gasto",
+      "origen": "Flujo 30%",
+      "categoria": "Otros",
+      "descripcion": "Organizadores",
+      "monto": 308.0
+    },
+    {
+      "id": 11,
+      "fecha": "2026-11-08",
+      "mes": "Noviembre",
+      "semana": 3,
+      "tipo": "Gasto",
+      "origen": "Ingresos Semanales",
+      "categoria": "Barbería",
+      "descripcion": "Secadora",
+      "monto": 288.0
+    },
+    {
+      "id": 12,
+      "fecha": "2026-11-12",
+      "mes": "Noviembre",
+      "semana": 3,
+      "tipo": "Gasto",
+      "origen": "Ingresos Semanales",
+      "categoria": "Escuela",
+      "descripcion": "Planilla",
+      "monto": 150.0
+    },
+    {
+      "id": 13,
+      "fecha": "2026-11-14",
+      "mes": "Noviembre",
+      "semana": 3,
+      "tipo": "Gasto",
+      "origen": "Ingresos Semanales",
+      "categoria": "Salidas",
+      "descripcion": "Gastos varios",
+      "monto": 400.0
+    },
+    {
+      "id": 14,
+      "fecha": "2026-11-14",
+      "mes": "Noviembre",
+      "semana": 3,
+      "tipo": "Gasto",
+      "origen": "Ingresos Semanales",
+      "categoria": "Salidas",
+      "descripcion": "Pádel festival",
+      "monto": 200.0
+    },
+    {
+      "id": 15,
+      "fecha": "2026-11-16",
+      "mes": "Noviembre",
+      "semana": 4,
+      "tipo": "Gasto",
+      "origen": "Ingresos Semanales",
+      "categoria": "Barbería",
+      "descripcion": "Insumos",
+      "monto": 200.0
+    },
+    {
+      "id": 16,
+      "fecha": "2026-11-19",
+      "mes": "Noviembre",
+      "semana": 4,
+      "tipo": "Gasto",
+      "origen": "Ingresos Semanales",
+      "categoria": "Barbería",
+      "descripcion": "Mochila",
+      "monto": 300.0
+    },
+    {
+      "id": 17,
+      "fecha": "2026-11-20",
+      "mes": "Noviembre",
+      "semana": 4,
+      "tipo": "Gasto",
+      "origen": "Ingresos Semanales",
+      "categoria": "Escuela",
+      "descripcion": "Planilla y Evento",
+      "monto": 56.0
+    },
+    {
+      "id": 18,
+      "fecha": "2026-11-21",
+      "mes": "Noviembre",
+      "semana": 4,
+      "tipo": "Gasto",
+      "origen": "Ingresos Semanales",
+      "categoria": "Otros",
+      "descripcion": "Deuda nana",
+      "monto": 700.0
+    },
+    {
+      "id": 19,
+      "fecha": "2026-11-22",
+      "mes": "Noviembre",
+      "semana": 5,
+      "tipo": "Gasto",
+      "origen": "Ingresos Semanales",
+      "categoria": "Salidas",
+      "descripcion": "Reunión Núñez",
+      "monto": 200.0
+    },
+    {
+      "id": 20,
+      "fecha": "2026-11-23",
+      "mes": "Noviembre",
+      "semana": 5,
+      "tipo": "Gasto",
+      "origen": "Ingresos Semanales",
+      "categoria": "Barbería",
+      "descripcion": "Trimmer Saber",
+      "monto": 1170.0
+    },
+    {
+      "id": 21,
+      "fecha": "2026-11-26",
+      "mes": "Noviembre",
+      "semana": 5,
+      "tipo": "Gasto",
+      "origen": "Ingresos Semanales",
+      "categoria": "Transporte",
+      "descripcion": "Ida a teatro",
+      "monto": 50.0
+    },
+    {
+      "id": 22,
+      "fecha": "2026-11-28",
+      "mes": "Noviembre",
+      "semana": 5,
+      "tipo": "Gasto",
+      "origen": "Ingresos Semanales",
+      "categoria": "Salidas",
+      "descripcion": "Cover",
+      "monto": 300.0
+    },
+    {
+      "id": 23,
+      "fecha": "2026-12-04",
+      "mes": "Diciembre",
+      "semana": 6,
+      "tipo": "Gasto",
+      "origen": "Ingresos Semanales",
+      "categoria": "Escuela",
+      "descripcion": "Boletos",
+      "monto": 200.0
+    },
+    {
+      "id": 24,
+      "fecha": "2026-12-04",
+      "mes": "Diciembre",
+      "semana": 6,
+      "tipo": "Gasto",
+      "origen": "Ingresos Semanales",
+      "categoria": "Transporte",
+      "descripcion": "Uber",
+      "monto": 120.0
+    },
+    {
+      "id": 25,
+      "fecha": "2026-12-10",
+      "mes": "Diciembre",
+      "semana": 7,
+      "tipo": "Gasto",
+      "origen": "Ingresos Semanales",
+      "categoria": "Salidas",
+      "descripcion": "Cine",
+      "monto": 400.0
+    },
+    {
+      "id": 26,
+      "fecha": "2026-12-16",
+      "mes": "Diciembre",
+      "semana": 8,
+      "tipo": "Gasto",
+      "origen": "Ingresos Semanales",
+      "categoria": "Salidas",
+      "descripcion": "Cover",
+      "monto": 150.0
+    },
+    {
+      "id": 27,
+      "fecha": "2026-12-16",
+      "mes": "Diciembre",
+      "semana": 8,
+      "tipo": "Gasto",
+      "origen": "Ingresos Semanales",
+      "categoria": "Otros",
+      "descripcion": "Comida",
+      "monto": 150.0
+    },
+    {
+      "id": 28,
+      "fecha": "2026-12-16",
+      "mes": "Diciembre",
+      "semana": 8,
+      "tipo": "Gasto",
+      "origen": "Ingresos Semanales",
+      "categoria": "Salidas",
+      "descripcion": "Figueroa fiesta",
+      "monto": 200.0
+    },
+    {
+      "id": 29,
+      "fecha": "2026-12-18",
+      "mes": "Diciembre",
+      "semana": 8,
+      "tipo": "Gasto",
+      "origen": "Ingresos Semanales",
+      "categoria": "Salidas",
+      "descripcion": "Cover alcohol",
+      "monto": 600.0
+    },
+    {
+      "id": 30,
+      "fecha": "2026-12-23",
+      "mes": "Diciembre",
+      "semana": 9,
+      "tipo": "Gasto",
+      "origen": "Ingresos Semanales",
+      "categoria": "Inversiones",
+      "descripcion": "Secadoras, Freddy y Comida",
+      "monto": 800.0
+    },
+    {
+      "id": 31,
+      "fecha": "2026-12-24",
+      "mes": "Diciembre",
+      "semana": 9,
+      "tipo": "Gasto",
+      "origen": "Ingresos Semanales",
+      "categoria": "Otros",
+      "descripcion": "Regalos de Navidad",
+      "monto": 1000.0
+    },
+    {
+      "id": 32,
+      "fecha": "2026-12-25",
+      "mes": "Diciembre",
+      "semana": 9,
+      "tipo": "Gasto",
+      "origen": "Ingresos Semanales",
+      "categoria": "Hogar",
+      "descripcion": "Proteínas",
+      "monto": 600.0
+    }
+  ],
+  "flujo30": [
+    {
+      "id": 101,
+      "fecha": "2026-11-08",
+      "semana": 3,
+      "categoria": "Otros",
+      "descripcion": "Organizadores",
+      "monto": 308.0,
+      "saldoRestante": 2034.1
+    },
+    {
+      "id": 102,
+      "fecha": "2026-11-08",
+      "semana": 3,
+      "categoria": "Otros",
+      "descripcion": "Comisión Oxxo Pay",
+      "monto": 34.0,
+      "saldoRestante": 2000.1
+    },
+    {
+      "id": 103,
+      "fecha": "2026-11-11",
+      "semana": 3,
+      "categoria": "Comida",
+      "descripcion": "Comida",
+      "monto": 120.0,
+      "saldoRestante": 1880.1
+    },
+    {
+      "id": 104,
+      "fecha": "2026-11-21",
+      "semana": 4,
+      "categoria": "Comida",
+      "descripcion": "Comida",
+      "monto": 80.1,
+      "saldoRestante": 1800.0
+    },
+    {
+      "id": 105,
+      "fecha": "2026-12-15",
+      "semana": 8,
+      "categoria": "Comida",
+      "descripcion": "Comida barber",
+      "monto": 540.0,
+      "saldoRestante": 1260.0
+    },
+    {
+      "id": 106,
+      "fecha": "2026-12-18",
+      "semana": 8,
+      "categoria": "Comida",
+      "descripcion": "Comida semana y desechables",
+      "monto": 500.0,
+      "saldoRestante": 760.0
+    }
+  ],
+  "deudas": [
+    {
+      "id": 1,
+      "fecha": "2026-11-16",
+      "tipo": "Por Pagar (Yo debo)",
+      "acreedorDeudor": "Abuela",
+      "concepto": "Dinero prestado",
+      "montoTotal": 700.0,
+      "cuotasTotales": 1,
+      "cuotasPagadas": 1,
+      "montoAbonado": 700.0,
+      "saldoPendiente": 0.0,
+      "proximoVencimiento": "2026-11-21",
+      "estado": "Liquidado"
+    }
+  ]
+}
